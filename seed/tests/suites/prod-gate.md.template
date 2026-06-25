@@ -1,0 +1,33 @@
+---
+name: prod-gate
+kind: test-suite
+suite_kind: gate
+runs_for: [prod]
+tests: []
+---
+
+# Suite: prod-gate
+
+> This file is yours (project-owned). The production-only gate. Add test
+> stamp names to the `tests:` array above with `/suite add <name> to
+> prod-gate`. Format reference: `.claude/test-rules.md`.
+
+The heavier gate reserved for **production** deploys. When
+`rasa.module.pipelines` is mounted, `build/stages/30-test.sh` prefers this
+suite over `pre-deploy.md` for a `prod` deploy; otherwise it's the suite
+your release-gate's "tests green" check names for shipping to users.
+
+**Membership criteria:** everything in `pre-deploy` plus the regression
+and integration coverage you want green before users see a change. This
+suite can be slower — it only runs on the way to production.
+
+## Adding a test
+
+1. Create the stamp via `/test`.
+2. `/suite add <stamp-name> to prod-gate`.
+3. Verify with `/suite show prod-gate`.
+
+## Notes
+
+- If you don't run a separate production gate, delete this file — the
+  pipeline falls back to `pre-deploy.md`.

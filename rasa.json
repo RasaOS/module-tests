@@ -1,0 +1,141 @@
+{
+  "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
+  "contract_version": "1.3.0",
+  "name": "rasa.module.tests",
+  "version": "0.1.0",
+  "kind": "module",
+  "aliases": [
+    "module-tests"
+  ],
+  "description": "Portable test-management (registry → stamps → suites → gates), mountable into any domain or orchestrator. Distilled from rasa.domain.code; the one thing that varies per project — the actual test command(s), the framework, and where tests live — is delegated to a project-owned .claude/test-runner.md. The module never moves your tests; it references them via stamps.",
+  "source": {
+    "repo": "https://github.com/RasaOS/module-tests",
+    "branch": "main"
+  },
+  "tier": "Pro",
+  "capabilities": [
+    "test.registry-management",
+    "test.stamp-discipline",
+    "test.suite-orchestration",
+    "test.container-verification"
+  ],
+  "permissions": [
+    "fs:write",
+    "shell:exec"
+  ],
+  "requires": {
+    "parent_kind": [
+      "domain",
+      "orchestrator"
+    ]
+  },
+  "rasa": {
+    "role": "L1-mountable-capability",
+    "shape_pattern": "toolkit",
+    "note": "Engineering-scoped test module (companion to rasa.module.releases). Ships the portable test spine — the tests/TESTS.md registry, the test + test-suite stamp models, the named-suite gate model, the container green-light pattern, the 'tasks need tests' rule — plus the /test, /tests, /suite skills, all Element-owned. The genuinely per-project concern — the actual test command(s), the framework, and where tests physically live (XCTest/jest/pytest/...) — lives in a project-owned .claude/test-runner.md (seeded skip-if-exists), the test analogue of module.tasks' done-gate. The module never moves the project's tests; it references them via stamps. Cross-module references (TASK-NNN ids on stamps, a pipeline test stage, a release readiness suite) are SOFT: present-if-mounted, graceful-if-absent."
+  },
+  "element": {
+    "description": "Element-owned test files mirrored into the install target's .claude/ per canon ELEMENT_CONTRACT.md §7. Refreshed on Element upgrade. The test-runner adapter and the tests/ ledger (TESTS.md, stamps, suites, scripts, container) are NOT here — they are project-owned (see seed.files).",
+    "files": [
+      {
+        "from": "content/test-rules.md",
+        "to": ".claude/test-rules.md",
+        "policy": "file-replace",
+        "note": "The portable test spine: the tests/TESTS.md registry, the test + test-suite stamp models, naming, the suite gate model, the container green-light pattern, the 'tasks need tests' rule. Element-owned; refreshed on upgrade. References .claude/test-runner.md for the actual test command(s) + framework — it hardcodes neither."
+      },
+      {
+        "from": "content/skills/",
+        "to": ".claude/skills/",
+        "policy": "directory-mirror",
+        "note": "Test skills: /test (run + record), /tests (read+render the registry), /suite (manage named suites). Element-owned; refreshed on upgrade."
+      },
+      {
+        "from": "content/README.md",
+        "to": "content/README.md",
+        "policy": "opt-in",
+        "note": "Describes what this module ships and how it installs. Fork/author-time doc; not installed into consumer projects."
+      }
+    ]
+  },
+  "seed": {
+    "description": "One-time, project-owned files copied at install only (skip-if-exists), per canon ELEMENT_CONTRACT.md §7. These belong to the consuming project after install and are never overwritten on Element upgrade — the project's test-runner adapter and its live tests/ ledger (registry, stamps, suites, scripts, container stubs). bin/init applies seed.files[] file-by-file (it does not directory-mirror seed dirs), so every concrete seed file is registered individually below.",
+    "files": [
+      {
+        "from": "seed/test-runner.md.template",
+        "to": ".claude/test-runner.md",
+        "policy": "skip-if-exists",
+        "note": "The per-project test adapter — the actual test command(s) per layer (unit/integration/e2e/container), the framework(s), and where tests physically live. Project-owned; the project fills it. /test reads it and hard-stops (or offers to bootstrap) if a needed layer is unset. If rasa.module.pipelines is mounted, the same commands feed its 30-test stage. Ships with a minimum-honest default + commented web(jest)/ios(XCTest)/python(pytest)/container examples. Placeholder-free per the documented skip-if-exists policy gap."
+      },
+      {
+        "from": "seed/tests/TESTS.md.template",
+        "to": "tests/TESTS.md",
+        "policy": "skip-if-exists",
+        "note": "The live test registry: a dated, append-only log of stamp creations and status changes. Project-owned; /test appends, /tests reads."
+      },
+      {
+        "from": "seed/tests/stamps/.gitkeep",
+        "to": "tests/stamps/.gitkeep",
+        "policy": "skip-if-exists",
+        "note": "Keeps the project-owned tests/stamps/ dir under version control; test stamps (YYYYMMDD_NNN_slug.md) accumulate here."
+      },
+      {
+        "from": "seed/tests/suites/pre-deploy.md.template",
+        "to": "tests/suites/pre-deploy.md",
+        "policy": "skip-if-exists",
+        "note": "The default gate suite (runs on every deploy). Project-owned; /suite manages membership. Soft ref: invoked by the pipelines module's 30-test stage when mounted."
+      },
+      {
+        "from": "seed/tests/suites/prod-gate.md.template",
+        "to": "tests/suites/prod-gate.md",
+        "policy": "skip-if-exists",
+        "note": "The production-only gate suite (heavier; prefers over pre-deploy for prod). Project-owned. Soft ref: the releases module's 'tests green' readiness check can name it."
+      },
+      {
+        "from": "seed/tests/suites/smoke.md.template",
+        "to": "tests/suites/smoke.md",
+        "policy": "skip-if-exists",
+        "note": "The fast post-deploy / pre-commit smoke suite. Project-owned."
+      },
+      {
+        "from": "seed/tests/scripts/.gitkeep",
+        "to": "tests/scripts/.gitkeep",
+        "policy": "skip-if-exists",
+        "note": "Keeps the project-owned tests/scripts/ dir under version control; fallback bash/python test scripts for projects without a native framework live here."
+      },
+      {
+        "from": "seed/tests/container/greenlight.sh.template",
+        "to": "tests/container/greenlight.sh",
+        "policy": "skip-if-exists",
+        "note": "Container green-light composer (validate → run-local → check-logs). Project-owned no-op stub that exits 0; filled in for projects that ship images. Stamp as 'container-greenlight'."
+      },
+      {
+        "from": "seed/tests/container/validate-image.sh.template",
+        "to": "tests/container/validate-image.sh",
+        "policy": "skip-if-exists",
+        "note": "Container static checks (hadolint / trivy / size budget). Project-owned no-op stub that exits 0."
+      },
+      {
+        "from": "seed/tests/container/run-local.sh.template",
+        "to": "tests/container/run-local.sh",
+        "policy": "skip-if-exists",
+        "note": "Container local boot + health smoke. Project-owned no-op stub that exits 0."
+      },
+      {
+        "from": "seed/tests/container/check-logs.sh.template",
+        "to": "tests/container/check-logs.sh",
+        "policy": "skip-if-exists",
+        "note": "Container log scan (expected startup patterns, absence of forbidden ones). Project-owned no-op stub that exits 0."
+      },
+      {
+        "from": "seed/rasa.lock.json.template",
+        "to": ".claude/rasa.lock.json",
+        "policy": "init-only-with-sha",
+        "note": "Stamped with the Element HEAD commit SHA at init time. Lockfile shape per canon Spec §6 (Connection Contract). When co-installed under a parent that also stamps a lockfile, the parent's is authoritative (single-writer-per-path, Lock L-004); in the kernel pull model each Element gets its own holding folder, so no collision. Substitutes the standard {{ELEMENT_*}} / {{TODAY}} placeholders via bin/init."
+      }
+    ]
+  },
+  "scaffold": {
+    "description": "Empty directories created at init by the declarative installer. The tests/ ledger ships as seed templates instead (bin/init does not implement scaffold.directories), so this stays empty.",
+    "directories": []
+  }
+}

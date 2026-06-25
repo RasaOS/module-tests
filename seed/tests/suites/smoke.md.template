@@ -1,0 +1,28 @@
+---
+name: smoke
+kind: test-suite
+suite_kind: smoke
+runs_for: [dev]
+tests: []
+---
+
+# Suite: smoke
+
+> This file is yours (project-owned). The fast post-deploy / pre-commit
+> sanity check. Add test stamp names to the `tests:` array above with
+> `/suite add <name> to smoke`. Format reference: `.claude/test-rules.md`.
+
+The fastest possible "is it alive" suite — a handful of tests that prove
+the system boots and the critical path responds. Run it after a deploy to
+confirm the live build, or locally as a quick gate before a heavier suite.
+
+**Membership criteria:** the smallest set that, if green, gives confidence
+the build is not fundamentally broken. Health-check + one critical-path
+test is a typical smoke suite. If it takes more than a minute, it's not a
+smoke suite.
+
+## Adding a test
+
+1. Create the stamp via `/test`.
+2. `/suite add <stamp-name> to smoke`.
+3. Verify with `/suite show smoke`.

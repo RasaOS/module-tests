@@ -1,0 +1,3 @@
+# Project-owned: fallback test scripts (bash/python) for projects without a
+# native test framework. Stamp each one like any other test.
+# See `.claude/test-rules.md` -> "Fallback: tests/scripts/".

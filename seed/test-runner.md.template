@@ -1,0 +1,119 @@
+# Test-Runner
+
+**This file is yours.** `rasa.module.tests` ships the portable test
+registry (`.claude/test-rules.md` + the `/test`, `/tests`, `/suite`
+skills), but it deliberately does not decide the one thing that varies per
+project:
+
+1. **The actual test command(s)** — per layer (unit / integration / e2e /
+   container), and
+2. **The framework + where tests physically live.**
+
+This file is where you declare both. `/test` reads it to learn how to
+*run* your tests; the registry (`.claude/test-rules.md`) governs how tests
+are *tracked*. The module never moves your tests — it references them via
+stamps. Tests live where their framework wants them.
+
+A test layer is "runnable" only when its command here is **objectively
+runnable** — a command that exits zero on success — never a placeholder.
+`/test` hard-stops (or offers to bootstrap) if it needs a layer this file
+hasn't filled.
+
+---
+
+## Where tests live (EDIT THIS)
+
+> One line per layer. The native location the framework expects.
+
+- **Unit/integration:** `<where — e.g. tests/, src/**/*.test.ts, MyAppTests/>`
+- **E2E:** `<where — e.g. e2e/, MyAppUITests/>`
+- **Container:** `tests/container/` (seeded stubs — fill them if you ship images)
+
+## Framework(s) (EDIT THIS)
+
+> Name the test framework per language in this project.
+
+- **<language>:** `<framework — e.g. vitest / pytest / XCTest / go test>`
+
+## Test commands per layer (EDIT THIS — REQUIRED)
+
+> `/test` hard-stops if it needs a layer with no command. Guessing a
+> project's test command is the one inference the skill refuses to make.
+
+```sh
+# How this project runs each test layer. Fill the layers you have; delete
+# the ones you don't.
+#
+TEST_UNIT="<fill me in>"          # e.g. npm test -- --run
+TEST_INTEGRATION="<fill me in>"   # e.g. pytest tests/integration
+TEST_E2E="<fill me in>"           # e.g. npx playwright test
+TEST_CONTAINER="bash tests/container/greenlight.sh"
+#
+# The whole-project default, when a single command runs everything:
+TEST_ALL="<fill me in>"
+```
+
+## Coverage (EDIT THIS — optional)
+
+```sh
+# How to produce a coverage report, and the minimum bar (if you gate on it).
+COVERAGE_CMD="<fill me in or delete>"   # e.g. npm test -- --coverage
+COVERAGE_MIN=""                         # e.g. 80  (blank = don't gate)
+```
+
+---
+
+## Examples — delete the ones you don't need
+
+> Pick the block that matches your stack, paste it above, and tune it.
+
+### Web (jest / vitest)
+
+```markdown
+- Unit/integration live: src/**/*.test.ts
+- Framework: vitest
+TEST_UNIT="npx vitest run"
+TEST_E2E="npx playwright test"
+COVERAGE_CMD="npx vitest run --coverage"
+```
+
+### iOS (XCTest)
+
+```markdown
+- Unit/integration live: MyAppTests/
+- E2E live: MyAppUITests/
+- Framework: XCTest
+TEST_UNIT="xcodebuild test -scheme MyApp -only-testing:MyAppTests"
+TEST_E2E="xcodebuild test -scheme MyApp -only-testing:MyAppUITests"
+```
+
+### Python (pytest)
+
+```markdown
+- Unit/integration live: tests/
+- Framework: pytest
+TEST_UNIT="pytest tests/unit"
+TEST_INTEGRATION="pytest tests/integration"
+COVERAGE_CMD="pytest --cov --cov-report=term-missing"
+COVERAGE_MIN="85"
+```
+
+### Container / no native framework
+
+```markdown
+- Tests live: tests/scripts/ + tests/container/
+- Framework: bash + docker
+TEST_INTEGRATION="tests/scripts/api-health-check.sh"
+TEST_CONTAINER="bash tests/container/greenlight.sh"
+```
+
+---
+
+## Note on co-mounted modules
+
+If `rasa.module.pipelines` is mounted, its `build/stages/30-test.sh`
+selects a suite and runs its members — point the stage at the same
+commands declared here rather than duplicating them. If
+`rasa.module.releases` is mounted, its release-gate's "tests green" check
+can run a named suite (`tests/suites/prod-gate.md`) instead of a raw
+command — one source of truth for "what green means."

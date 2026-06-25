@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# tests/container/validate-image.sh — static checks (STUB).
+#
+# This file is yours (project-owned). Static checks against the Dockerfile
+# and (optionally) the built image — no container is run here. Default
+# intent: hadolint the Dockerfile; add trivy / size-budget as needed.
+#
+# As shipped this is a no-op stub that exits 0. Fill it in for a project
+# that ships images.
+
+set -euo pipefail
+
+echo "▶ validate-image (stub) — static Dockerfile/image checks"
+
+# DOCKERFILE="${DOCKERFILE:-Dockerfile}"
+# command -v hadolint >/dev/null 2>&1 && hadolint "$DOCKERFILE"
+# command -v trivy   >/dev/null 2>&1 && trivy image --severity HIGH,CRITICAL --exit-code 1 "$IMAGE_NAME:$DEPLOY_TAG"
+
+echo "✓ validate-image stub passed (fill me in)"
+exit 0

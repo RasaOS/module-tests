@@ -1,0 +1,26 @@
+# Tests
+
+> This file is yours (project-owned). It is the live test registry — a
+> dated, append-only log of when test stamps were created and what status
+> changes happened. `/test` appends a row per new or changed stamp;
+> `/tests` reads it. Don't maintain it by hand. Format reference:
+> `.claude/test-rules.md`.
+
+The stamps themselves live in `tests/stamps/`; suites in `tests/suites/`.
+This file is the chronological index over them.
+
+---
+
+<!-- The first dated section is added by `/test` when the first stamp
+     lands. Until then this registry is empty.
+
+Rows land below as you add or change tests, newest date first. Each row:
+Rows land below as you add or change tests, newest date first. Each row:
+
+## YYYY-MM-DD
+
+- + <name>            (<test_kind>, TASK-NNN)        # new stamp
+- ~ <name>  active → quarantined                      # status change
+- ~ <name>  active → retired
+- ! <name>  moved: <old location> → <new location>    # location change
+-->

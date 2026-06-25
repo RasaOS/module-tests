@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# tests/container/run-local.sh — boot the image locally + smoke (STUB).
+#
+# This file is yours (project-owned). Boots the image on the build runner,
+# waits for the health endpoint, hits a smoke path, tears down on exit.
+# Set PORT / HEALTH_PATH / READY_TIMEOUT to match your project.
+#
+# As shipped this is a no-op stub that exits 0. Fill it in for a project
+# that ships images.
+
+set -euo pipefail
+
+echo "▶ run-local (stub) — docker run + health smoke"
+
+# PORT="${PORT:-8080}"; HEALTH_PATH="${HEALTH_PATH:-/health}"
+# CID=$(docker run -d -p "$PORT:$PORT" "$IMAGE_NAME:$DEPLOY_TAG")
+# trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
+# until curl -fsS "http://localhost:$PORT$HEALTH_PATH" >/dev/null; do sleep 1; done
+
+echo "✓ run-local stub passed (fill me in)"
+exit 0

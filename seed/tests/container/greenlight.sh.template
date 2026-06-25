@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# tests/container/greenlight.sh — pre-deploy image validation (STUB).
+#
+# This file is yours (project-owned). It composes validate-image →
+# run-local → check-logs. Exit 0 only if all three pass — that's the
+# "green light" for deploy. Stamp it as `container-greenlight` and add to
+# your pre-deploy suite. See `.claude/test-rules.md` -> "Container projects".
+#
+# As shipped this is a no-op stub that exits 0. Fill in the three stages
+# below for a project that ships container images; delete tests/container/
+# entirely if it doesn't.
+
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "▶ container greenlight (stub) — validate → run-local → check-logs"
+
+# "$DIR/validate-image.sh" || { echo "✗ static validation failed"; exit 1; }
+# "$DIR/run-local.sh"      || { echo "✗ local run failed";        exit 1; }
+# "$DIR/check-logs.sh"     || { echo "✗ log check failed";        exit 1; }
+
+echo "✓ greenlight stub passed (fill me in before relying on this)"
+exit 0

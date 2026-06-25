@@ -1,0 +1,35 @@
+---
+name: pre-deploy
+kind: test-suite
+suite_kind: gate
+runs_for: [dev, staging, prod]
+tests: []
+---
+
+# Suite: pre-deploy
+
+> This file is yours (project-owned). The default gate suite. Add test
+> stamp names to the `tests:` array above with `/suite add <name> to
+> pre-deploy`. Format reference: `.claude/test-rules.md`.
+
+The lean gate that runs on **every** deploy. When `rasa.module.pipelines`
+is mounted, `build/stages/30-test.sh` invokes this suite; otherwise run it
+via `/suite show pre-deploy` and the printed commands, or wire it into
+your release-gate's "tests green" check.
+
+**Membership criteria:** anything that, if broken, would cause user-facing
+failure within the first 5 minutes of deploy. Keep this lean — it runs on
+every deploy. Heavier regression coverage goes in `prod-gate.md`.
+
+## Adding a test
+
+1. Create a test stamp under `tests/stamps/YYYYMMDD_NNN_slug.md` (via
+   `/test`, see `test-rules.md`).
+2. `/suite add <stamp-name> to pre-deploy`.
+3. Verify with `/suite show pre-deploy` (or run the pipeline stage).
+
+## Notes
+
+- Execution order matches array order — put fast tests first.
+- A failed test aborts the deploy.
+- For container projects, include `container-greenlight`.

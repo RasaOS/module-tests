@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# tests/container/check-logs.sh — scan booted-container logs (STUB).
+#
+# This file is yours (project-owned). Scans the running container's logs
+# for expected startup patterns and the absence of forbidden ones (panic,
+# fatal, etc.). Edit EXPECTED_PATTERNS / FORBIDDEN_PATTERNS for your app.
+#
+# As shipped this is a no-op stub that exits 0. Fill it in for a project
+# that ships images.
+
+set -euo pipefail
+
+echo "▶ check-logs (stub) — startup pattern scan"
+
+# EXPECTED_PATTERNS=("listening on" "ready")
+# FORBIDDEN_PATTERNS=("panic" "fatal" "FATAL")
+# LOGS="$(docker logs "$CID" 2>&1 || true)"
+# for p in "${EXPECTED_PATTERNS[@]}"; do grep -q "$p" <<<"$LOGS" || { echo "✗ missing: $p"; exit 1; }; done
+# for p in "${FORBIDDEN_PATTERNS[@]}"; do grep -q "$p" <<<"$LOGS" && { echo "✗ forbidden: $p"; exit 1; }; done
+
+echo "✓ check-logs stub passed (fill me in)"
+exit 0
